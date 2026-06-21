@@ -1,0 +1,21 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %} Inicio | Despacho {% endblock %}
+
+
+{% block content %}
+
+
+<form method="POST" class="form-control container mt-5 text-center">    
+    {% csrf_token %}
+    <h1>Login</h1>
+
+    <p>Usuário:<input type="text" name="username"></p>
+    <p>Senha:<input type="password" name="password"></p>
+
+    <button type="submit" class="btn btn-danger">Cancelar</button>
+    <button type="submit" class="btn btn-primary">Enviar</button>
+
+    {% endblock %}
+</form>

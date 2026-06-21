@@ -1,0 +1,19 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %} Produtos | Despacho {% endblock %}
+
+
+{% block content %}
+    <div class="produtos-grid">
+        {% for produto in produtos %}
+            <div class="pacote">
+                <h4>{{ produto.nome }}</h4>
+                <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+                <h2>INFORMAÇÕES</h2>
+                <p><strong>PREÇO:</strong> R$ {{ produto.preco }}</p>
+                <p><strong>DESCRIÇÃO:</strong> {{ produto.descricao }}</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

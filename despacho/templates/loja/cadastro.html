@@ -1,0 +1,23 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %} Cadastro | Despacho {% endblock %}
+
+
+{% block content %}
+
+<form method="POST" class="form-control container mt-5 text-center">
+    <h1>Cadastro</h1>
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    {{ form.as_p }}
+
+    <a href="{% url 'inicio' %}" class="btn btn-danger">
+        Cancelar
+    </a>
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+
+</form>
+{% endblock %}
