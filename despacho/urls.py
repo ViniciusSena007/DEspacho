@@ -8,6 +8,7 @@ urlpatterns = [
     path('', views.inicio, name='inicio'),
     path('produtos/', views.produtos, name='produtos'),
     path('cadastro/', views.cadastro, name='cadastro'),
+    path('pesquisa/', views.pesquisa, name='pesquisa')
 ]
 
 if settings.DEBUG:

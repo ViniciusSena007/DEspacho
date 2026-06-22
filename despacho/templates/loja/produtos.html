@@ -5,15 +5,25 @@
 
 
 {% block content %}
-    <div class="produtos-grid">
-        {% for produto in produtos %}
-            <div class="pacote">
-                <h4>{{ produto.nome }}</h4>
-                <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
-                <h2>INFORMAÇÕES</h2>
-                <p><strong>PREÇO:</strong> R$ {{ produto.preco }}</p>
-                <p><strong>DESCRIÇÃO:</strong> {{ produto.descricao }}</p>
-            </div>
-        {% endfor %}
+<nav class="navbar navbar-expand navbar-dark bg-dark" aria-label="Second navbar example">
+    <div class="container-fluid">
+            <form role="search" method="POST" action="{% url 'pesquisa' %}">
+            {% csrf_token %}
+                <button class="btn btn-outline-secondary" type="submit">pesquisar</button>
+                <input name="pesquisaInput" onsubmit="" class="form-control" type="search" placeholder="" aria-label="Search">
+            </form>
+        </div>
     </div>
+</nav>
+<div class="produtos-grid">
+    {% for produto in produtos %}
+    <div class="pacote">
+        <h4>{{ produto.nome }}</h4>
+        <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+        <h2>INFORMAÇÕES</h2>
+        <p><strong>PREÇO:</strong> R$ {{ produto.preco }}</p>
+        <p><strong>DESCRIÇÃO:</strong> {{ produto.descricao }}</p>
+    </div>
+    {% endfor %}
+</div>
 {% endblock %}
