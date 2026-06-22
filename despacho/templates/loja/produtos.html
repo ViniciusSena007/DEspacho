@@ -5,15 +5,40 @@
 
 
 {% block content %}
-    <div class="produtos-grid">
-        {% for produto in produtos %}
-            <div class="pacote">
-                <h4>{{ produto.nome }}</h4>
-                <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
-                <h2>INFORMAÇÕES</h2>
-                <p><strong>PREÇO:</strong> R$ {{ produto.preco }}</p>
-                <p><strong>DESCRIÇÃO:</strong> {{ produto.descricao }}</p>
-            </div>
-        {% endfor %}
+<section class="row g-4">
+
+    {% for produto in produtos %}
+    <div class="col-md-6 col-lg-4 col-xl-3">
+
+        <article class="card produto-card h-100 shadow-sm">
+
+            <figure class="m-0">
+                <img src="{{ produto.imagem.url }}" class="card-img-top" alt="{{ produto.nome }}">
+            </figure>
+
+            <section class="card-body">
+
+                <header>
+                    <h2 class="h5">{{ produto.nome }}</h2>
+                </header>
+
+                <p class="preco fw-bold text-success fs-4">
+                    R$ {{ produto.preco }}
+                </p>
+
+                <p class="card-text">
+                    {{ produto.descricao|truncatechars:100 }}
+                </p>
+
+            </section>
+
+
+            <a href="#" class="btn btn-success w-100">
+                Comprar Agora
+            </a>
+
+        </article>
+
     </div>
-{% endblock %}
+    {% endfor %}
+    {% endblock %}

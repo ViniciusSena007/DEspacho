@@ -1,10 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from despacho.models import Produto
 from .forms import CadastroUsuarioForm, ProdutoForm
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
-from django.contrib.auth import logout
 
 def inicio(request):
     produtos = Produto.objects.all()
@@ -76,3 +74,12 @@ def cadastrar_produto(request):
         'loja/cadastrar_produto.html',
         {'form': form}
     )
+
+def pesquisa(request):
+    produtos = Produto.objects.all()
+    if request.method == "POST":
+        pesquisaInput = request.POST['pesquisaInput']
+        resultado = Produto.objects.filter(categoria__contains=pesquisaInput)
+        return render(request, 'loja/pesquisa.html', {'produtos': produtos,'pesquisaInput': pesquisaInput, 'resultado' : resultado })
+    else:
+        return render(request, 'loja/pesquisa.html', {'produtos': produtos})

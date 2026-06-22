@@ -5,19 +5,51 @@
 
 
 {% block content %}
+<section class="cadastro">
+    <div class="container">
+        <div class="row justify-content-center align-items-center vh-100">
+            <div class="col-md-6 col-lg-5">
 
-<form method="POST" class="form-control container mt-5 text-center">
-    <h1>Cadastro</h1>
-    {% csrf_token %}
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
 
-    {{ form.non_field_errors }}
+                        <h2 class="text-center mb-4">Criar Conta</h2>
 
-    {{ form.as_p }}
+                        <form method="POST">
+                            {% csrf_token %}
 
-    <a href="{% url 'inicio' %}" class="btn btn-danger">
-        Cancelar
-    </a>
-    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                            <div class="mb-3">
+                                <label class="form-label">Usuário</label>
+                                {{ form.username }}
+                            </div>
 
-</form>
+                            <div class="mb-3">
+                                <label class="form-label">Senha</label>
+                                {{ form.password1 }}
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Confirmar Senha</label>
+                                {{ form.password2 }}
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">
+                                Cadastrar
+                            </button>
+                        </form>
+
+                        <p class="text-center mt-3">
+                            Já possui uma conta?
+                            <a href="{% url 'login' %}">
+                                Entrar
+                            </a>
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

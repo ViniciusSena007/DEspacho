@@ -6,23 +6,58 @@
 
 {% block content %}
 
+<section class="cadastro de produto">
+    <div class="container py-5">
 
-<h1>Cadastrar Produto</h1>
+        <div class="row justify-content-center">
 
-<form method="POST" enctype="multipart/form-data">
+            <div class="col-md-8 col-lg-6">
 
-    {% csrf_token %}
+                <div class="card shadow-lg border-0 rounded-4">
 
-    {{ form.as_p }}
+                    <div class="card-body p-5">
 
-    <a href="{% url 'inicio' %}" class="btn btn-danger">
-        Cancelar
-    </a>
+                        <h2 class="text-center mb-4">
+                            Cadastrar Produto
+                        </h2>
 
-    <button type="submit" class="btn btn-primary">
-        Cadastrar
-    </button>
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
 
-</form>
+                            <div class="mb-3">
+                                <label class="form-label">Nome do Produto</label>
+                                {{ form.nome }}
+                            </div>
 
+                            <div class="mb-3">
+                                <label class="form-label">Preço</label>
+                                {{ form.preco }}
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Descrição</label>
+                                {{ form.descricao }}
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Imagem</label>
+                                {{ form.imagem }}
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100">
+                                Cadastrar Produto
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
 {% endblock %}

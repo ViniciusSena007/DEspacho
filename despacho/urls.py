@@ -11,6 +11,7 @@ urlpatterns = [
     path('login/', views.login_usuario, name='login'),
     path('logout/', views.logout_usuario, name='logout'),
     path('cadastrar_produto/', views.cadastrar_produto, name='cadastrar_produto'),
+    path('pesquisa/', views.pesquisa, name='pesquisa'),
 ]
 
 if settings.DEBUG:
